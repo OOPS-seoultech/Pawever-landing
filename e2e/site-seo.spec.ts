@@ -41,6 +41,21 @@ test("사이트맵은 공개 주소를 포함하고 주문 폼과 행사 주소�
   expect(await robots.text()).toContain(`Sitemap: ${site}/sitemap.xml`);
 });
 
+test("별도 앱 경로는 홈 화면을 먼저 내려보내지 않는다", async ({ request }) => {
+  for (const path of [
+    "/flea",
+    "/goods-survey/order?channel=flea",
+    "/admin/orders",
+    "/unsubscribe",
+  ]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    const html = await response.text();
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).not.toContain("data-prerender-path");
+  }
+});
+
 test("홈에서 판매 안내로 이동하면 메타데이터가 상품에 맞게 바뀐다", async ({
   page,
 }) => {

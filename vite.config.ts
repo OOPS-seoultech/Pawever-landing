@@ -8,6 +8,24 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      {
+        name: "preview-private-routes",
+        configurePreviewServer(server) {
+          // Match the Cloudflare Pages app-shell rewrites in client/public/_redirects.
+          server.middlewares.use((request, _response, next) => {
+            const pathname = request.url?.split("?", 1)[0];
+            if (
+              pathname &&
+              /^\/(?:admin(?:\/.*)?|flea\/?|unsubscribe\/?|goods-survey\/order\/?)$/.test(
+                pathname
+              )
+            ) {
+              request.url = "/app-shell.html";
+            }
+            next();
+          });
+        },
+      },
       react(),
       tailwindcss(),
       ...(mode === "development" && env.VITE_ADMIN_REVIEW_MODE === "true"
