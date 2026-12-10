@@ -49,15 +49,16 @@ export function AdminLocalFolderProvider({
   accountId: number | null;
   children: ReactNode;
 }) {
+  const browser = typeof window === "undefined" ? undefined : window;
   const picker = (
-    window as Window & {
+    browser as (Window & {
       showDirectoryPicker?: (options: {
         mode: "readwrite";
         id: string;
       }) => Promise<WorkDirectory>;
-    }
-  ).showDirectoryPicker;
-  const supported = chromeDesktop() && !!picker;
+    }) | undefined
+  )?.showDirectoryPicker;
+  const supported = !!picker && chromeDesktop();
   const [data, setData] = useState<
     { account: number; state: FolderState } | undefined
   >();

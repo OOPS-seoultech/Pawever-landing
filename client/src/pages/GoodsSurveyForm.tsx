@@ -175,14 +175,6 @@ export default function GoodsSurveyForm() {
   usePageEngagement("goods_survey_form");
 
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = "우리 아이 피규어 주문 | Pawever";
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
-  useEffect(() => {
     let cancelled = false;
     setApiBusy(true);
     void (async () => {

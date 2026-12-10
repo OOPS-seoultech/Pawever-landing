@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SITE_CONTACT_EMAIL, SITE_SOCIAL_LINKS } from "../lib/siteSeo";
 
 /**
  * 문의가 피그마와 같은지 본다.
@@ -46,16 +47,12 @@ describe("문의 구조", () => {
     expect(flat).not.toContain("availableSocials");
   });
 
-  it("소셜 주소가 채워져 있다", () => {
-    expect(flat).toContain('href: "https://www.instagram.com/pawever.kr/"');
-    expect(flat).toContain('href: "https://www.threads.com/@pawever.kr"');
-    expect(flat).not.toContain('{ label: "Instagram", href: "" }');
-  });
-
-  it("스레드 주소는 threads.com 이다", () => {
-    // 메타가 옛 주소에서 옮겼다. 옛 주소도 아직 넘겨주지만 언젠가 끊긴다.
-    // 주석에도 옛 주소가 나오므로 파일 전체가 아니라 href 만 본다.
-    expect(flat).not.toContain('href: "https://www.threads.net');
+  it("공식 인스타그램과 스레드 주소를 사용한다", () => {
+    expect(flat).toContain("SITE_SOCIAL_LINKS");
+    expect(SITE_SOCIAL_LINKS.map(({ href }) => href)).toEqual([
+      "https://www.instagram.com/pawever.kr/",
+      "https://www.threads.com/@pawever.kr",
+    ]);
   });
 
   it("화살표는 글자에 붙어 있다", () => {
@@ -88,7 +85,8 @@ describe("문의 문구", () => {
   });
 
   it("운영 정보 네 줄을 그대로 둔다", () => {
-    ["습관적 마케팅", "이종무", "pawever01@gmail.com", "0507-1314-6802"].forEach(
+    expect(SITE_CONTACT_EMAIL).toBe("pawever01@gmail.com");
+    ["습관적 마케팅", "이종무", "SITE_CONTACT_EMAIL", "0507-1314-6802"].forEach(
       value => expect(flat).toContain(value)
     );
   });
