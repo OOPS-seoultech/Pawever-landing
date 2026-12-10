@@ -205,11 +205,11 @@ function LandingFigure({
 
 export default function GoodsSurvey() {
   const [, setLocation] = useLocation();
-  const [campaign, setCampaign] = useState<SurveyCampaign | null>(null);
+  const [campaign, setCampaign] = useState<SurveyCampaign | null>();
   const goodsAvailable = campaign?.goodsOpen ?? false;
-  const orderStatusNote = campaign
-    ? "지금은 주문을 받지 않아요"
-    : "주문 가능 여부는 실시간으로 확인해요";
+  const orderStatusNote = campaign === undefined
+    ? "주문 가능 여부는 실시간으로 확인해요"
+    : "지금은 주문을 받지 않아요";
   usePageEngagement("goods_survey_landing", "landing_view");
   useScrollDepth("goods_survey_landing");
 
@@ -234,7 +234,9 @@ export default function GoodsSurvey() {
             goodsOpen: next.goodsOpen,
           });
         })
-        .catch(() => {});
+        .catch(() => {
+          if (!cancelled) setCampaign(current => current ?? null);
+        });
     };
     refresh();
     const timer = window.setInterval(refresh, 30_000);

@@ -59,8 +59,8 @@ export const SEO_PAGES: Record<string, { title: string; description: string }> =
   };
 
 const UNLISTED_TITLES: Record<string, string> = {
-  "/goods-survey/order": `우리 아이 피규어 주문 | ${BRAND}`,
-  "/flea": `삼육대 콩콩마켓 전용가 | ${BRAND}`,
+  "/goods-survey/order": "우리 아이 피규어 주문 | Pawever",
+  "/flea": "삼육대 콩콩마켓 전용가 | Pawever",
   "/unsubscribe": `수신 거부 | ${BRAND}`,
 };
 
