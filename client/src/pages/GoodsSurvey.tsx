@@ -207,6 +207,9 @@ export default function GoodsSurvey() {
   const [, setLocation] = useLocation();
   const [campaign, setCampaign] = useState<SurveyCampaign | null>(null);
   const goodsAvailable = campaign?.goodsOpen ?? false;
+  const orderStatusNote = campaign
+    ? "지금은 주문을 받지 않아요"
+    : "주문 가능 여부는 실시간으로 확인해요";
   usePageEngagement("goods_survey_landing", "landing_view");
   useScrollDepth("goods_survey_landing");
 
@@ -247,32 +250,6 @@ export default function GoodsSurvey() {
     };
   }, []);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    const existingRobots = document.head.querySelector<HTMLMetaElement>(
-      'meta[name="robots"]'
-    );
-    const previousRobotsContent = existingRobots?.content;
-    const robots = existingRobots ?? document.createElement("meta");
-
-    if (!existingRobots) {
-      robots.name = "robots";
-      document.head.appendChild(robots);
-    }
-
-    document.title = "우리 아이 맞춤 3D 전신 피규어 | Pawever";
-    robots.content = "noindex, nofollow";
-
-    return () => {
-      document.title = previousTitle;
-      if (existingRobots) {
-        robots.content = previousRobotsContent ?? "";
-      } else {
-        robots.remove();
-      }
-    };
-  }, []);
-
   const scrollToSection = (
     event: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string
@@ -292,7 +269,7 @@ export default function GoodsSurvey() {
         compact={compact}
       />
     ) : (
-      <p className="gs-note">지금은 주문을 받지 않아요</p>
+      <p className="gs-note">{orderStatusNote}</p>
     );
 
   return (
@@ -317,7 +294,7 @@ export default function GoodsSurvey() {
             지금만 남길 수 있으니까.
           </h1>
           <p className="gs-lead">
-            우리 아이 사진으로 만드는
+            반려동물 사진으로 만드는
             <br />
             세상에 하나뿐인 3D 전신 피규어
           </p>
@@ -325,7 +302,7 @@ export default function GoodsSurvey() {
           <LandingFigure slot={FIGURES.hero} className="gs-figure--wide" />
 
           <div className="gs-product-card">
-            <span>PAWEVER 커스텀 3D 전신 피규어</span>
+            <span>반려동물 맞춤 3D 전신 피규어</span>
             <s>기존 판매가 {won(PRICE.list)}</s>
             <strong>{won(PRICE.presale)}</strong>
             <small>
@@ -538,7 +515,7 @@ export default function GoodsSurvey() {
               }}
             />
           ) : (
-            <p className="gs-note">지금은 주문을 받지 않아요</p>
+            <p className="gs-note">{orderStatusNote}</p>
           )}
         </section>
         <section className="gs-section gs-faq-section" id="faq">
@@ -635,7 +612,7 @@ export default function GoodsSurvey() {
             </button>
           ) : (
             <button type="button" disabled>
-              <span>지금은 주문을 받지 않아요</span>
+              <span>{orderStatusNote}</span>
             </button>
           )}
         </div>

@@ -1,0 +1,5 @@
+/goods-survey/order /app-shell 200
+/flea /app-shell 200
+/unsubscribe /app-shell 200
+/admin /app-shell 200
+/admin/* /app-shell 200

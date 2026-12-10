@@ -1,5 +1,6 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import SeoHead from "./components/SeoHead";
 import "./index.css";
 
 if (
@@ -10,4 +11,16 @@ if (
   sessionStorage.setItem("pawever.admin.accessToken", "local-review-only");
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+const app = (
+  <>
+    <SeoHead />
+    <App />
+  </>
+);
+
+if (root.dataset.prerenderPath === window.location.pathname) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

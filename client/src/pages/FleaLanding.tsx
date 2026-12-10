@@ -234,30 +234,6 @@ export default function FleaLanding() {
     };
   }, []);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    const existingRobots = document.head.querySelector<HTMLMetaElement>(
-      'meta[name="robots"]'
-    );
-    const previousRobotsContent = existingRobots?.content;
-    const robots = existingRobots ?? document.createElement("meta");
-    if (!existingRobots) {
-      robots.name = "robots";
-      document.head.appendChild(robots);
-    }
-    document.title = "삼육대 콩콩마켓 전용가 | Pawever";
-    // 현장 QR 로만 여는 화면이다. 검색으로 들어와 한정가를 보게 두지 않는다.
-    robots.content = "noindex, nofollow";
-    return () => {
-      document.title = previousTitle;
-      if (existingRobots) {
-        robots.content = previousRobotsContent ?? "";
-      } else {
-        robots.remove();
-      }
-    };
-  }, []);
-
   /**
    * 사진·정보 등록으로 바로 간다.
    *

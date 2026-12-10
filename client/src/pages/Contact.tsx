@@ -1,5 +1,6 @@
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { SITE_CONTACT_EMAIL as CONTACT_EMAIL, SITE_SOCIAL_LINKS as SOCIAL_LINKS } from "@/lib/siteSeo";
 import { Link } from "wouter";
 
 /**
@@ -15,8 +16,6 @@ import { Link } from "wouter";
  * 쓰는 가로 줄 다섯 개다 — 왼쪽에 유형, 가운데 설명, 오른쪽 끝에 링크.
  * 격자로 두면 유형을 훑어 내려가는 눈길이 줄마다 끊긴다.
  */
-
-const CONTACT_EMAIL = "pawever01@gmail.com";
 
 const INQUIRY_TYPES = [
   {
@@ -51,20 +50,6 @@ const OPERATOR_INFO = [
   { term: "담당", description: "이종무" },
   { term: "이메일", description: CONTACT_EMAIL },
   { term: "연락처", description: "0507-1314-6802" },
-];
-
-/**
- * 소셜 채널 주소.
- *
- * 스레드는 threads.net 이 아니라 threads.com 이다. 메타가 주소를 옮겼고,
- * 옛 주소도 아직 넘겨주지만 언젠가 끊긴다.
- *
- * 비면 스토어 버튼과 같게 누를 수 없는 상태로 그린다 — 자리는 피그마대로
- * 두되 아무 데도 가지 않는 링크는 걸지 않는다.
- */
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://www.instagram.com/pawever.kr/" },
-  { label: "Threads", href: "https://www.threads.com/@pawever.kr" },
 ];
 
 const mailtoHref = (subject: string) =>
